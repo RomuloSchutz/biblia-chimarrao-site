@@ -1,0 +1,40 @@
+---
+import Base from '../../../layouts/Base.astro';
+import book from '../../../data/desejo-esperanca.json';
+const cover = 'https://srabzgokulsiujusbqxl.supabase.co/storage/v1/object/public/covers/entre-o-desejo-e-a-esperanca-capa-frontal.png';
+---
+<Base title={book.title + ' — Edição Ilustrada | Bíblia + Chimarrão'} description={book.synopsis}>
+  <section class="hero">
+    <div class="shell book-hero-detail">
+      <div>
+        <a class="back-link" href="/livros/">← Voltar aos livros</a>
+        <div class="eyebrow">Edição ilustrada</div>
+        <h1>{book.title}</h1>
+        <p class="lead"><strong>{book.subtitle}</strong></p>
+        <p>Romulo Schutz</p>
+        <p class="edition-status">Esta edição ilustrada está em preparação para disponibilização.</p>
+      </div>
+      <img class="book-detail-cover" src={cover} alt={'Capa da edição ilustrada de ' + book.title} width="430" height="618"/>
+    </div>
+  </section>
+  <section>
+    <div class="shell book-detail">
+      <div>
+        <h2>Sobre a obra</h2>
+        <p class="lead">{book.synopsis}</p>
+        <div class="book-facts">
+          <div class="fact"><strong>Formato</strong>Edição digital ilustrada</div>
+          <div class="fact"><strong>Disponibilidade</strong>Em preparação</div>
+        </div>
+      </div>
+      <aside class="topic-list">
+        <h2>O caminho da reflexão</h2>
+        {book.map.map(item => <div class="topic"><strong>{item.title}</strong>{item.text}</div>)}
+      </aside>
+    </div>
+  </section>
+</Base>
+<style>
+  .edition-status{margin-top:1.25rem;padding:1rem;border-left:3px solid #c9a66b;background:rgba(201,166,107,.09)}
+  img{display:block;max-width:100%;height:auto;border-radius:14px}
+</style>
