@@ -21,7 +21,8 @@ for(const route of routes){
     resources++
   }
 }
-assert.equal(routes.length,26,'Unexpected public route count; review catalog changes explicitly')
+assert.ok(routes.includes('livros/entre-o-desejo-e-a-esperanca-edicao-ilustrada/index.html'),'Missing illustrated edition public route')
+assert.equal(routes.length,27,'Unexpected public route count; review catalog changes explicitly')
 const freeBook=fs.readFileSync('dist/livros/entre-o-desejo-e-a-esperanca/index.html','utf8')
 assert.match(freeBook,/href="\/assets\/desejo-esperanca\/livro\.epub"/)
 assert.ok(fs.existsSync('dist/assets/desejo-esperanca/livro.epub'))
