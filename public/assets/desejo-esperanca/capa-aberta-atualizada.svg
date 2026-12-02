@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3552" height="1501" viewBox="0 0 3552 1501" role="img" aria-labelledby="title desc">
+<title id="title">Capa aberta atualizada — Entre o Desejo e a Esperança</title>
+<desc id="desc">Capa aberta com a capa frontal original preservada, contracapa com a sinopse oficial do livro e orelhas com informações verificadas sobre as obras relacionadas e o autor.</desc>
+<defs>
+  <linearGradient id="forest" x2="0" y2="1"><stop stop-color="#123a31"/><stop offset="1" stop-color="#061f1a"/></linearGradient>
+  <linearGradient id="panel" x2="0" y2="1"><stop stop-color="#123d33"/><stop offset="1" stop-color="#09271f"/></linearGradient>
+  <linearGradient id="spine" x2="1" y2="0"><stop stop-color="#071f1a"/><stop offset=".5" stop-color="#173d32"/><stop offset="1" stop-color="#071f1a"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#b47a34" stop-opacity=".3"/><stop offset="1" stop-color="#b47a34" stop-opacity="0"/></radialGradient>
+  <pattern id="grain" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M0 42L42 0M-10 10L10-10M32 52L52 32" stroke="#dfb86b" stroke-opacity=".035" stroke-width="1"/></pattern>
+</defs>
+<rect width="3552" height="1501" fill="url(#forest)"/>
+<rect width="3552" height="1501" fill="url(#grain)"/>
+<rect x="0" y="0" width="620" height="1501" fill="#082820"/>
+<rect x="620" y="0" width="1130" height="1501" fill="url(#panel)"/>
+<rect x="1750" y="0" width="140" height="1501" fill="url(#spine)"/>
+<rect x="2938" y="0" width="614" height="1501" fill="#0a2a22"/>
+<circle cx="1210" cy="1240" r="560" fill="url(#glow)"/>
+<path d="M620 1220Q900 1110 1160 1220T1750 1190V1501H620Z" fill="#b77835" opacity=".12"/>
+<path d="M620 1300Q920 1180 1200 1300T1750 1260V1501H620Z" fill="#e3bf79" opacity=".08"/>
+<path d="M0 62H3552M0 1439H3552" stroke="#d7aa56" stroke-opacity=".72" stroke-width="4"/>
+<path d="M620 0V1501M1750 0V1501M1890 0V1501M2938 0V1501" stroke="#c39143" stroke-opacity=".8" stroke-width="3"/>
+<path d="M40 40H580V1461H40Z M660 40H1710V1461H660Z M2978 40H3512V1461H2978Z" fill="none" stroke="#d7aa56" stroke-opacity=".48" stroke-width="2"/>
+<!-- Orelha esquerda: relação editorial entre as duas obras, conforme orientação do autor. -->
+<g font-family="Georgia, 'Times New Roman', serif" fill="#f5e9cb" text-anchor="middle">
+  <text x="310" y="160" fill="#e7bd69" font-size="29" letter-spacing="5">DUAS PERSPECTIVAS</text>
+  <path d="M115 195H505" stroke="#d7aa56" stroke-width="2"/>
+  <text x="310" y="282" fill="#f0c86f" font-size="38" font-weight="bold">Entre o Desejo</text>
+  <text x="310" y="329" fill="#f0c86f" font-size="38" font-weight="bold">e a Esperança</text>
+  <text x="310" y="389" font-size="27"><tspan x="310">O olhar humano sobre desejos,</tspan><tspan x="310" dy="38">escolhas, limites e esperança.</tspan></text>
+  <circle cx="310" cy="482" r="5" fill="#d7aa56"/>
+  <path d="M155 482H280M340 482H465" stroke="#d7aa56" stroke-width="2"/>
+  <text x="310" y="559" fill="#f0c86f" font-size="36" font-weight="bold">Entre a Promessa</text>
+  <text x="310" y="606" fill="#f0c86f" font-size="36" font-weight="bold">e o Cumprimento</text>
+  <text x="310" y="666" font-size="26"><tspan x="310">A fidelidade de Deus à sua</tspan><tspan x="310" dy="37">Palavra e o cumprimento de</tspan><tspan x="310" dy="37">suas promessas.</tspan></text>
+  <rect x="95" y="835" width="430" height="3" fill="#d7aa56" opacity=".75"/>
+  <text x="310" y="915" fill="#e7bd69" font-size="26" letter-spacing="3">BÍBLIA + CHIMARRÃO</text>
+  <text x="310" y="1005" font-size="25"><tspan x="310">Duas obras que dialogam:</tspan><tspan x="310" dy="38">a esperança humana diante</tspan><tspan x="310" dy="38">do desejo e a fidelidade de</tspan><tspan x="310" dy="38">Deus ao que prometeu.</tspan></text>
+  <text x="310" y="1350" fill="#d9b669" font-size="24" letter-spacing="4">ROMULO SCHUTZ</text>
+</g>
+<!-- Contracapa: sinopse transcrita sem alterações do texto editorial atual. -->
+<g font-family="Georgia, 'Times New Roman', serif" fill="#f8edd5">
+  <text x="1185" y="145" text-anchor="middle" fill="#efc76c" font-size="39" font-style="italic">Toda vida é um caminho entre o desejo e a esperança.</text>
+  <path d="M780 188H1590" stroke="#d7aa56" stroke-width="2"/>
+  <text x="720" y="270" fill="#edc467" font-size="30" font-weight="bold" letter-spacing="3">ENTRE O DESEJO E A ESPERANÇA</text>
+  <text x="720" y="324" fill="#f1dba9" font-size="26" letter-spacing="1">Como aquilo em que confiamos transforma o que fazemos</text>
+  <g font-size="30" fill="#f6ecd8">
+    <text x="720" y="405"><tspan x="720">O que acontece com a nossa esperança quando a vida toma</tspan><tspan x="720" dy="43">um rumo diferente do que imaginamos? Em 18 capítulos,</tspan><tspan x="720" dy="43">Romulo Schutz acompanha o caminho entre o que a mente</tspan><tspan x="720" dy="43">imagina, o que o coração acolhe e o que as escolhas vão</tspan><tspan x="720" dy="43">formando em nós.</tspan><tspan x="720" dy="58">As Escrituras conduzem a conversa sobre pressa, sofrimento</tspan><tspan x="720" dy="43">e promessas fáceis, em diálogo com a filosofia e a psicanálise.</tspan><tspan x="720" dy="58">Em Cristo, o livro encontra esperança para viver o dia de hoje,</tspan><tspan x="720" dy="43">mesmo quando a resposta ainda demora.</tspan></text>
+  </g>
+  <rect x="690" y="920" width="990" height="463" rx="26" fill="#f4e8ce" stroke="#d7aa56" stroke-width="5"/>
+  <text x="1185" y="982" text-anchor="middle" fill="#a56828" font-size="31" font-weight="bold">VOCÊ VAI ENCONTRAR REFLEXÕES SOBRE</text>
+  <g fill="#173b2d" font-size="25">
+    <circle cx="744" cy="1040" r="9" fill="#c98b32"/><text x="770" y="1049">A diferença entre desejos legítimos e ilusões passageiras.</text>
+    <circle cx="744" cy="1108" r="9" fill="#c98b32"/><text x="770" y="1117">Como a esperança nos fortalece diante das pressões da vida.</text>
+    <circle cx="744" cy="1176" r="9" fill="#c98b32"/><text x="770" y="1185">O papel da fé em meio à incerteza, à espera e às frustrações.</text>
+    <circle cx="744" cy="1244" r="9" fill="#c98b32"/><text x="770" y="1253">O que as Escrituras ensinam sobre caminhar com propósito.</text>
+    <circle cx="744" cy="1312" r="9" fill="#c98b32"/><text x="770" y="1321">Como transformar desejos em ações alinhadas à verdade de Deus.</text>
+  </g>
+  <text x="1185" y="1415" text-anchor="middle" fill="#f1dba9" font-size="21" letter-spacing="3">ROMULO SCHUTZ · BÍBLIA + CHIMARRÃO</text>
+</g>
+<!-- Lombada editorial; largura visual sujeita à paginação final da edição impressa. -->
+<g font-family="Georgia, 'Times New Roman', serif" fill="#e9c372" text-anchor="middle">
+  <path d="M1768 90H1872M1768 1411H1872" stroke="#d7aa56" stroke-width="3"/>
+  <text transform="translate(1820 750) rotate(-90)" font-size="35" letter-spacing="4">ENTRE O DESEJO E A ESPERANÇA · ROMULO SCHUTZ</text>
+</g>
+<!-- Capa frontal original do autor preservada integralmente. -->
+<image x="1890" y="0" width="1048" height="1501" preserveAspectRatio="none" href="/assets/desejo-esperanca/capa-frontal-edicao-ilustrada.jpg"/>
+<!-- Orelha direita: fotografia e biografia verificadas no site oficial. -->
+<g font-family="Georgia, 'Times New Roman', serif" fill="#f5e9cb">
+  <rect x="3000" y="95" width="490" height="408" rx="18" fill="#0b2d24" stroke="#d7aa56" stroke-width="3"/><text x="3245" y="270" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#f5e9cb">ROMULO SCHUTZ</text><text x="3245" y="320" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#e7bd69">Escritor</text>
+  <rect x="2998" y="93" width="494" height="412" fill="none" stroke="#d7aa56" stroke-width="5" rx="18"/>
+  <text x="3245" y="566" text-anchor="middle" fill="#edc467" font-size="29" letter-spacing="4">SOBRE O AUTOR</text>
+  <text x="3010" y="625" font-size="25"><tspan x="3010">Romulo Schutz é escritor,</tspan><tspan x="3010" dy="38">pesquisador e criador do projeto</tspan><tspan x="3010" dy="38">Bíblia + Chimarrão. Sua escrita</tspan><tspan x="3010" dy="38">nasce do encontro entre fé cristã,</tspan><tspan x="3010" dy="38">história, reflexão e vida cotidiana.</tspan></text>
+  <text x="3010" y="850" font-size="25"><tspan x="3010">Sua trajetória acadêmica e</tspan><tspan x="3010" dy="38">formativa reúne estudos em</tspan><tspan x="3010" dy="38">História, teologia, filosofia e</tspan><tspan x="3010" dy="38">psicanálise.</tspan></text>
+  <text x="3010" y="1045" font-size="24"><tspan x="3010">Em seus livros e projetos, procura</tspan><tspan x="3010" dy="36">transformar estudo em linguagem</tspan><tspan x="3010" dy="36">acessível, conduzindo o leitor a</tspan><tspan x="3010" dy="36">perguntas profundas, a uma fé</tspan><tspan x="3010" dy="36">consciente e a uma leitura responsável</tspan><tspan x="3010" dy="36">do próprio tempo.</tspan></text>
+  <path d="M3010 1300H3490" stroke="#d7aa56" stroke-width="2"/>
+  <text x="3245" y="1350" text-anchor="middle" fill="#edc467" font-size="25" letter-spacing="2">bibliachimarrao.com.br</text>
+</g>
+</svg>
+

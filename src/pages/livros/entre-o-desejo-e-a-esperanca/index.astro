@@ -7,7 +7,7 @@ const assets = '/assets/desejo-esperanca';
 <Base title={book.title + ' | Bíblia + Chimarrão'} description={book.synopsis}>
   <section class="hero">
     <div class="shell book-hero-detail">
-      <div><a class="back-link" href="/livros/">← Voltar aos livros</a><div class="eyebrow">E-book gratuito</div><h1>{book.title}</h1><p class="lead"><strong>{book.subtitle}</strong></p><p>Romulo Schutz</p><a class="btn primary" href={assets + '/livro.epub'} download>Baixar EPUB gratuito</a></div>
+      <div><a class="back-link" href="/livros/">← Voltar aos livros</a><div class="eyebrow">E-book gratuito</div><h1>{book.title}</h1><p class="lead"><strong>{book.subtitle}</strong></p><p>Romulo Schutz</p><button class="btn primary" id="free-book-download" type="button">Cadastrar e baixar EPUB gratuito</button><p id="free-book-download-status" class="form-message" role="status" aria-live="polite">Para baixar gratuitamente, crie sua conta e confirme seu e-mail. Depois, volte a esta página e faça o download.</p></div>
       <img class="book-detail-cover" src={assets + '/capa.webp'} alt={'Capa frontal de ' + book.title} width="430" height="618"/>
     </div>
   </section>
@@ -16,6 +16,30 @@ const assets = '/assets/desejo-esperanca';
   <section><div class="shell">
     <figure class="author-note"><img src={assets + '/autor.webp'} alt="Romulo Schutz escrevendo em um caderno no horto" loading="lazy"/><figcaption><blockquote>“{book.quote}”</blockquote><p>Romulo Schutz</p></figcaption></figure>
   </div></section>
+<script>
+  import { supabase } from '../../../lib/supabase-browser.js';
+  const endpoint='https://srabzgokulsiujusbqxl.supabase.co/functions/v1/free-book-portal';
+  const publicKey='sb_publishable_TjLHUAq038yLQ2hqqaVZjg__GM4w2Q4';
+  const button=document.querySelector('#free-book-download');
+  const status=document.querySelector('#free-book-download-status');
+  const pagePath=window.location.pathname;
+  let sessionId=sessionStorage.getItem('bc-free-book-session');
+  if(!sessionId){sessionId=crypto.randomUUID();sessionStorage.setItem('bc-free-book-session',sessionId);}
+  fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':publicKey,'x-action':'page-view'},body:JSON.stringify({session_id:sessionId,page_path:pagePath})}).catch(()=>{});
+  button?.addEventListener('click',async()=>{
+    button.disabled=true;status.textContent='Verificando seu cadastro...';
+    try{
+      const {data:{session}}=await supabase.auth.getSession();
+      if(!session?.user){window.location.href='/entrar/?next='+encodeURIComponent(pagePath);return;}
+      if(!session.user.email_confirmed_at){status.textContent='Seu cadastro ainda precisa ser confirmado. Abra o e-mail enviado para você e confirme o endereço antes de baixar.';button.disabled=false;return;}
+      status.textContent='Preparando seu EPUB...';
+      const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':publicKey,'Authorization':'Bearer '+session.access_token,'x-action':'download'},body:'{}'});
+      if(!response.ok){const result=await response.json().catch(()=>({}));status.textContent=result.error||'Não foi possível preparar o EPUB. Tente novamente.';button.disabled=false;return;}
+      const blob=await response.blob();const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='entre-o-desejo-e-a-esperanca.epub';document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+      status.textContent='✓ Download iniciado. Obrigado por conhecer a obra de Romulo Schutz.';
+    }catch(error){status.textContent='Não foi possível concluir o download agora. Verifique sua conexão e tente novamente.';button.disabled=false;}
+  });
+</script>
 </Base>
 <style>
   img{display:block;max-width:100%;height:auto;border-radius:14px}
