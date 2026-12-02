@@ -1,0 +1,27 @@
+---
+import Base from '../../../layouts/Base.astro';
+import book from '../../../data/desejo-esperanca.json';
+const cover = '/assets/desejo-esperanca/capa-frontal-edicao-ilustrada.jpg';
+const openCover = '/assets/desejo-esperanca/capa-aberta-atualizada.svg';
+const mentalMap = '/assets/desejo-esperanca/mapa-mental-apresentacao-atualizado.png';
+---
+<Base title={book.title + ' — Edição Ilustrada | Bíblia + Chimarrão'} description={book.synopsis}>
+  <section class="hero"><div class="shell book-hero-detail"><div><a class="back-link" href="/livros/">← Voltar aos livros</a><div class="eyebrow">Edição ilustrada</div><h1>{book.title}</h1><p class="lead"><strong>{book.subtitle}</strong></p><p>Romulo Schutz</p><p class="edition-status"><strong>Preço previsto: R$ 24,90.</strong> A edição ilustrada está em preparação; a compra ainda não está liberada. A edição original, com capa verde, continua gratuita.</p></div><img class="book-detail-cover" src={cover} alt={'Capa frontal oficial da edição ilustrada de ' + book.title} width="430" height="618"/></div></section>
+  <section><div class="shell book-detail"><div><h2>Sobre a obra</h2><p class="lead">{book.synopsis}</p><div class="book-facts"><div class="fact"><strong>Formato</strong>Edição digital ilustrada</div><div class="fact"><strong>Preço previsto</strong>R$ 24,90 · em preparação</div></div></div><aside class="topic-list"><h2>O caminho da reflexão</h2>{book.map.map(item => <div class="topic"><strong>{item.title}</strong>{item.text}</div>)}</aside></div></section>
+  <section class="maps-section"><div class="shell"><p class="eyebrow">CAPA ABERTA ATUALIZADA</p><h2>Conheça a edição por inteiro.</h2><figure class="map-card open-cover-preview"><div class="open-cover-stage"><img class="open-cover-base" src={openCover} alt="Contracapa, lombada e orelhas da edição ilustrada de Entre o Desejo e a Esperança"/><img class="open-cover-front" src={cover} alt="Capa frontal oficial original do livro, aplicada na composição aberta" loading="eager"/></div><figcaption>Capa aberta da edição ilustrada.</figcaption></figure></div></section>
+  <section class="maps-section"><div class="shell"><p class="eyebrow">APRESENTAÇÃO VISUAL DA OBRA</p><h2>Mapa mental da obra</h2><figure class="map-card"><img class="mental-map" src={mentalMap} alt="Mapa mental atualizado e aprovado de apresentação da edição ilustrada de Entre o Desejo e a Esperança" loading="eager"/><figcaption>Apresentação visual oficial da obra.</figcaption></figure></div></section>
+</Base>
+<style>
+.edition-status{margin-top:1.25rem;padding:1rem;border-left:3px solid #c9a66b;background:rgba(201,166,107,.09)}
+img{display:block;max-width:100%;height:auto;border-radius:14px}
+.maps-section{padding:3rem 0}
+.maps-intro{max-width:70ch}
+.map-card{margin:2rem 0;padding:1.5rem;border:1px solid rgba(201,166,107,.35);border-radius:18px;background:rgba(201,166,107,.06)}
+.map-card h3{margin-top:0}
+.map-card p{margin-bottom:0}
+.open-cover-stage{position:relative;width:100%;aspect-ratio:3552 / 1501;overflow:hidden;background:#082820}
+.open-cover-base{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;border-radius:0}
+.open-cover-front{position:absolute;left:53.21%;top:0;width:29.5%;height:100%;max-width:none;object-fit:fill;border-radius:0}
+.mental-map{width:100%;height:auto;object-fit:contain}
+@media(max-width:700px){.map-card{padding:.75rem}.open-cover-stage{width:100%}}
+</style>
