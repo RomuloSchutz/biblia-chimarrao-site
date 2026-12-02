@@ -13,6 +13,14 @@ const assets = '/assets/promessa-cumprimento';
   </section>
   <section><div class="shell book-detail"><div><h2>Sobre a obra</h2><h3>Sinopse</h3><p class="lead">{book.synopsis}</p><div class="book-facts"><div class="fact"><strong>Previsão</strong>Lançamento em 2027</div><div class="fact"><strong>Temas</strong>Promessas bíblicas · Fidelidade · Esperança em Cristo</div></div></div><aside class="topic-list"><div class="topic"><strong>Da aliança à libertação</strong>As promessas de Deus nas histórias de Israel e na vida cotidiana.</div><div class="topic"><strong>Cristo, centro do cumprimento</strong>As promessas que encontram nele sua confirmação e seu sentido.</div><div class="topic"><strong>A esperança da volta</strong>Confiar na palavra de Cristo sem transformar acontecimentos em calendário.</div></aside></div></section>
   <BookEditorial title={book.title} meaning={book.meaning} spread={assets + '/capa-aberta.webp'}/>
+  <section class="promise-map-section"><div class="shell"><p class="eyebrow">MAPA MENTAL DA OBRA</p><h2>Entre a promessa e o cumprimento</h2><p class="promise-map-intro">A fidelidade de Deus à sua própria Palavra.</p><div class="promise-map-grid">
+    <article><small>01</small><h3>ORIGEM</h3><p>Deus fala e estabelece sua Palavra</p></article>
+    <article><small>02</small><h3>ALIANÇA</h3><p>Noé, Abraão e a promessa que atravessa gerações</p></article>
+    <article><small>03</small><h3>ESPERA DE ISRAEL</h3><p>Egito, libertação, deserto e terra prometida</p></article>
+    <article><small>04</small><h3>CRISE E RESTAURAÇÃO</h3><p>Reinos, exílio, Daniel e retorno</p></article>
+    <article><small>05</small><h3>CUMPRIMENTO EM CRISTO</h3><p>O Messias, o Reino e a promessa do Pai</p></article>
+    <article><small>06</small><h3>ESPERANÇA QUE PERMANECE</h3><p>A volta de Cristo e a nova criação</p></article>
+  </div></div></section>
   <section><div class="shell"><figure class="author-note"><img src={assets + '/autor.webp'} alt="Romulo Schutz em seu espaço de escrita e reflexão" loading="lazy"/><figcaption><blockquote>“{book.quote}”</blockquote><p>{book.author}</p></figcaption></figure></div></section>
 </Base>
 <style>
@@ -20,4 +28,5 @@ const assets = '/assets/promessa-cumprimento';
   figure{margin:1.5rem 0 2.5rem}
   .author-note{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.5rem;align-items:center}
   blockquote{margin:0;font:italic 1.5rem/1.45 Georgia,serif}
+.promise-map-section{padding:3.5rem 0}.promise-map-intro{font:italic 1.2rem Georgia,serif;color:var(--muted)}.promise-map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin-top:1.5rem}.promise-map-grid article{padding:1.4rem;border:1px solid rgba(180,143,76,.55);border-radius:16px;background:linear-gradient(145deg,rgba(180,143,76,.12),rgba(18,59,49,.04))}.promise-map-grid small{letter-spacing:.18em;color:#a67c3c}.promise-map-grid h3{margin:.6rem 0;color:var(--ink);font:700 1.05rem Georgia,serif}.promise-map-grid p{margin:0;line-height:1.55}
 </style>
