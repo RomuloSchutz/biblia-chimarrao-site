@@ -7,7 +7,21 @@ const appUrl='https://biblia-chimarrao-pwa.rommar2179.workers.dev/';
 <section><div class="shell"><div id="account-loading" class="account-panel"><p>Verificando sua conta...</p></div>
 <div id="account-guest" class="account-panel" hidden><h2>Entre para continuar.</h2><p>Use o mesmo e-mail e senha do aplicativo Bíblia + Chimarrão.</p><div class="actions"><a class="btn primary" href="/entrar/">Entrar ou criar conta</a></div></div>
 <div id="account-content" hidden>
-  <div class="account-summary"><div><div class="eyebrow">Conta conectada</div><h2 id="reader-name">Leitor</h2><p id="reader-email"></p><div id="admin-entry" class="actions" hidden><a class="btn primary" href="/admin/">Painel administrativo</a></div></div><button id="account-logout" class="btn secondary" type="button">Sair</button></div>
+  <div class="account-summary"><div><div class="eyebrow">Conta conectada</div><h2 id="reader-name">Leitor</h2><p id="reader-email"></p><div id="admin-entry" class="actions" hidden><a class="btn primary" href="/admin/">Painel administrativo</a></div>
+    <section id="free-book-admin" class="card" hidden style="margin-top:1.5rem">
+      <div class="eyebrow">Bíblia + Chimarrão · Relatório de leitores</div>
+      <h3>Entre o Desejo e a Esperança — e-book gratuito</h3>
+      <div class="grid-3" style="margin:1rem 0">
+        <div><strong id="free-book-registrations">—</strong><p>Contas cadastradas</p></div>
+        <div><strong id="free-book-downloads">—</strong><p>Downloads totais</p></div>
+        <div><strong id="free-book-readers">—</strong><p>Leitores únicos</p></div>
+        <div><strong id="free-book-views">—</strong><p>Visitas nos últimos 30 dias</p></div>
+        <div><strong id="free-book-sessions">—</strong><p>Sessões nos últimos 30 dias</p></div>
+      </div>
+      <button id="free-book-sync" class="btn secondary" type="button">Preparar EPUB privado do livro gratuito</button>
+      <button id="free-book-refresh" class="btn secondary" type="button">Atualizar relatório</button>
+      <p id="free-book-admin-message" class="form-message" role="status"></p>
+    </section></div><button id="account-logout" class="btn secondary" type="button">Sair</button></div>
   <div class="grid-3 account-access-grid">
     <article class="card"><div class="eyebrow">Devocional 2027</div><h3 id="annual-title">Bíblia + Chimarrão — Edição 2027</h3><p id="annual-status">Verificando acesso...</p><div id="annual-actions" class="actions"></div></article>
     <article class="card"><div class="eyebrow">Meus livros</div><h3>Sua biblioteca digital</h3><p id="books-status">Verificando seus livros...</p><div class="actions"><a class="btn secondary" href="#book-library">Ver minha biblioteca</a></div></article>
@@ -49,7 +63,31 @@ const appUrl='https://biblia-chimarrao-pwa.rommar2179.workers.dev/';
    const user=session.user;loading.hidden=true;content.hidden=false;document.querySelector('#reader-name').textContent=user.user_metadata?.full_name||user.email?.split('@')[0]||'Leitor';document.querySelector('#reader-email').textContent=user.email||'';
    const [adminResult,annual,library]=await Promise.all([supabase.rpc('is_app_admin'),supabase.rpc('get_my_annual_access',{target_year:2027}),supabase.rpc('my_book_library')]);
    const isAdmin=adminResult.data===true;
-   if(isAdmin){document.querySelector('#admin-entry').hidden=false;}
+   if(isAdmin){
+     document.querySelector('#admin-entry').hidden=false;
+     const panel=document.querySelector('#free-book-admin');panel.hidden=false;
+     const endpoint='https://srabzgokulsiujusbqxl.supabase.co/functions/v1/free-book-portal';
+     const publicKey='sb_publishable_TjLHUAq038yLQ2hqqaVZjg__GM4w2Q4';
+     const reportMessage=document.querySelector('#free-book-admin-message');
+     async function freeBookAdminAction(action){
+       reportMessage.textContent=action==='sync-epub'?'Preparando o EPUB privado...':'Atualizando relatório...';
+       const {data:{session:activeSession}}=await supabase.auth.getSession();
+       if(!activeSession){reportMessage.textContent='Sua sessão expirou. Entre novamente.';return;}
+       const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':publicKey,'Authorization':'Bearer '+activeSession.access_token,'x-action':action},body:'{}'});
+       const result=await response.json().catch(()=>({}));
+       if(!response.ok){reportMessage.textContent=result.error||'Não foi possível concluir a operação.';return;}
+       if(action==='sync-epub'){reportMessage.textContent='✓ EPUB original guardado em armazenamento privado. O download exige cadastro confirmado.';return;}
+       document.querySelector('#free-book-registrations').textContent=String(result.registrations??'—');
+       document.querySelector('#free-book-downloads').textContent=String(result.total??0);
+       document.querySelector('#free-book-readers').textContent=String(result.unique??0);
+       document.querySelector('#free-book-views').textContent=String(result.siteViews30d??0);
+       document.querySelector('#free-book-sessions').textContent=String(result.siteSessions30d??0);
+       reportMessage.textContent='✓ Relatório atualizado.';
+     }
+     document.querySelector('#free-book-sync').addEventListener('click',()=>freeBookAdminAction('sync-epub'));
+     document.querySelector('#free-book-refresh').addEventListener('click',()=>freeBookAdminAction('admin-data'));
+     freeBookAdminAction('admin-data');
+   }
    const row=annual.data?.[0];const annualStatus=document.querySelector('#annual-status');const annualActions=document.querySelector('#annual-actions');
    if(row?.allowed){annualStatus.textContent='Acesso liberado. Você pode ler a Edição 2027 pelo site ou pelo aplicativo.';annualActions.innerHTML='<a class="btn primary" href="/devocional/">Ler no site</a>';} else {annualStatus.textContent='A Edição 2027 ainda não está vinculada a esta conta.';annualActions.innerHTML='<a class="btn primary" href="/loja/">Conhecer acesso 2027</a>';}
    const available=(library.data||[]).filter(x=>x.has_access);document.querySelector('#books-status').textContent=available.length?`${available.length} obra(s) disponível(is) nesta conta.`:'Você ainda não possui livros digitais vinculados a esta conta.';
