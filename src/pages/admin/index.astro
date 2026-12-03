@@ -13,6 +13,17 @@ import Base from '../../layouts/Base.astro';
       <article class="card"><div class="admin-icon" aria-hidden="true">▣</div><h3>Conteúdo e livros</h3><p>Confira sua biblioteca administrativa e os títulos já liberados para leitura.</p><div id="library-summary" class="admin-summary">Carregando biblioteca…</div><div class="actions"><a class="btn primary" href="/minha-conta/#book-library">Ver biblioteca</a></div></article>
       <article class="card"><div class="admin-icon" aria-hidden="true">↗</div><h3>Aplicativo</h3><p>Abra o painel administrativo do aplicativo usando a mesma conta.</p><div class="actions"><a class="btn primary" href="https://biblia-chimarrao-pwa.rommar2179.workers.dev/" target="_blank" rel="noopener noreferrer">Abrir aplicativo</a></div></article>
     </div>
+    <section id="free-epub-upload" class="card catalog-editor">
+      <div class="eyebrow">Livro gratuito</div><h2>Enviar EPUB oficial</h2>
+      <p>Envie a versão final de <strong>Entre o Desejo e a Esperança</strong> diretamente ao armazenamento privado. O arquivo não ficará público no GitHub.</p>
+      <form id="free-epub-form">
+        <label class="catalog-price-field">Arquivo EPUB
+          <input id="free-epub-file" type="file" accept=".epub,application/epub+zip" required>
+        </label>
+        <div class="actions"><button id="free-epub-submit" class="btn primary" type="submit">Enviar EPUB privado</button></div>
+      </form>
+      <p id="free-epub-message" class="form-message" role="status" aria-live="polite"></p>
+    </section>
     <section id="catalog-editor" class="card catalog-editor"><div class="eyebrow">Catálogo comercial</div><h2>Preços e lançamentos</h2><p>Produtos em <strong>Em breve</strong> permanecem fora da venda. Quando chegar o lançamento, informe um preço maior que zero e clique em <strong>Liberar venda</strong>.</p><div id="catalog-editor-list" class="catalog-editor-list"><p>Carregando produtos…</p></div><p id="catalog-message" class="form-message" role="status" aria-live="polite"></p></section>
     <div class="card admin-note"><div class="eyebrow">Administração protegida</div><h3>Uma conta para administrar site e aplicativo</h3><p>As alterações comerciais desta área usam a mesma autorização administrativa já vinculada à sua conta. Leitores comuns não podem executar as funções de edição.</p></div>
   </div>
@@ -36,6 +47,32 @@ import Base from '../../layouts/Base.astro';
      loading.hidden=true;content.hidden=false;document.querySelector('#admin-user').textContent=session.user.email||'Conta administrativa';await loadDashboard();
    }
  }
+ const freeEpubForm=document.querySelector('#free-epub-form');
+ const freeEpubFile=document.querySelector('#free-epub-file');
+ const freeEpubMessage=document.querySelector('#free-epub-message');
+ const freeEpubSubmit=document.querySelector('#free-epub-submit');
+ freeEpubForm.addEventListener('submit',async event=>{
+   event.preventDefault();
+   const file=freeEpubFile.files?.[0];
+   if(!file){freeEpubMessage.textContent='Selecione o arquivo EPUB.';return;}
+   if(!file.name.toLowerCase().endsWith('.epub')||file.size<1000||file.size>20*1024*1024){freeEpubMessage.textContent='Selecione um EPUB válido de até 20 MB.';return;}
+   freeEpubSubmit.disabled=true;freeEpubMessage.textContent='Enviando EPUB ao armazenamento privado…';
+   try{
+     const {data:{session:activeSession}}=await supabase.auth.getSession();
+     if(!activeSession?.access_token)throw new Error('Sua sessão expirou. Entre novamente.');
+     const response=await fetch('https://srabzgokulsiujusbqxl.supabase.co/functions/v1/free-book-portal',{
+       method:'POST',
+       headers:{'apikey':'sb_publishable_TjLHUAq038yLQ2hqqaVZjg__GM4w2Q4','Authorization':`Bearer ${activeSession.access_token}`,'Content-Type':'application/epub+zip','x-action':'upload-epub'},
+       body:file
+     });
+     const result=await response.json().catch(()=>({}));
+     if(!response.ok||result.ok!==true)throw new Error(result.error||`Falha no envio (HTTP ${response.status}).`);
+     freeEpubMessage.textContent='EPUB enviado e associado ao catálogo. Agora teste leitura e download com uma conta de leitor.';
+     freeEpubForm.reset();
+     await loadDashboard();
+   }catch(error){freeEpubMessage.textContent=error.message||'Não foi possível enviar o EPUB.';}
+   finally{freeEpubSubmit.disabled=false;}
+ });
  async function loadDashboard(){
    const [catalogResult,libraryResult]=await Promise.all([supabase.rpc('get_commercial_catalog'),supabase.rpc('my_book_library')]);
    catalog=catalogResult.data||[];updateSummary();renderCatalog();
