@@ -1,0 +1,89 @@
+---
+import Base from '../../../layouts/Base.astro';
+const media = 'https://srabzgokulsiujusbqxl.supabase.co/storage/v1/object/public/book-media/6b4bd1c9-1e0e-407f-a001-a99ab63a6d19/';
+const title = 'Entre o Desejo e a Esperança — Edição Ilustrada';
+const subtitle = 'Como aquilo em que confiamos transforma o que fazemos';
+const description = 'Uma reflexão bíblica sobre desejo, espera e esperança, organizada nos movimentos de ação, reação e transformação, com Cristo no centro.';
+---
+<Base title={title + ' | Bíblia + Chimarrão'} description={description}>
+  <section class="hero">
+    <div class="shell book-hero-detail">
+      <div>
+        <a class="back-link" href="/loja/">← Voltar à loja</a>
+        <div class="eyebrow">Edição ilustrada · Em preparação</div>
+        <h1>{title}</h1>
+        <p class="lead"><strong>{subtitle}</strong></p>
+        <p>Romulo Schutz</p>
+        <span class="status-note">Pré-lançamento · Disponibilidade ainda não liberada</span>
+      </div>
+      <img class="book-detail-cover" src={media + '01-capa-frontal.png'} alt="Capa original de Entre o Desejo e a Esperança — Edição Ilustrada" width="900" height="1350"/>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell book-detail">
+      <div>
+        <h2>Sobre a obra</h2>
+        <h3>Sinopse</h3>
+        <p class="lead">O que acontece com a nossa esperança quando a vida toma um rumo diferente do que imaginamos? Um desejo pode orientar planos e esforços, mas também pode receber o peso de uma certeza: a de que só haverá sentido se tudo acontecer de determinada maneira. Quando a realidade contraria esse roteiro, nossas respostas revelam em que depositamos a confiança.</p>
+        <p>O livro acompanha essa experiência em três movimentos — ação, reação e transformação. Examina a espera, o sofrimento, as fugas que procuramos, a dificuldade de rever certezas e as promessas religiosas que fazem da prosperidade uma medida da fé. As Escrituras conduzem o percurso, em diálogo com a história, a teologia, a filosofia e contribuições da psicanálise.</p>
+        <p>O centro da reflexão é Jesus Cristo, crucificado e ressuscitado: nele encontramos esperança para viver com responsabilidade, receber cuidado e continuar quando a resposta esperada demora.</p>
+        <div class="book-facts">
+          <div class="fact"><strong>Estrutura</strong>18 capítulos · Introdução · Conclusão</div>
+          <div class="fact"><strong>Percurso</strong>Ação · Reação · Transformação</div>
+          <div class="fact"><strong>Autor</strong>Romulo Schutz</div>
+          <div class="fact"><strong>Disponibilidade</strong>Em preparação · Não disponível para compra</div>
+        </div>
+      </div>
+      <aside class="topic-list">
+        <div class="topic"><strong>Desejo e confiança</strong>O que imaginamos e o lugar que damos aos bens, às expectativas e à aprovação.</div>
+        <div class="topic"><strong>Espera e sofrimento</strong>Como atravessar a demora e a dor sem transformar resultados em medida do valor de uma pessoa.</div>
+        <div class="topic"><strong>Fé e comunidade</strong>O cuidado da igreja, o exame dos ensinamentos e a crítica à fé tratada como contrato de benefícios.</div>
+        <div class="topic"><strong>Esperança em Cristo</strong>Uma esperança que sustenta escolhas, relações e transformação no presente.</div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="visual-section">
+    <div class="shell">
+      <p class="eyebrow">MAPA MENTAL DA OBRA</p>
+      <h2>O caminho da reflexão</h2>
+      <p class="lead">Ação, reação e transformação: três movimentos que ajudam a examinar o que desejamos, como reagimos quando a vida contraria nossas expectativas e quem estamos nos tornando.</p>
+      <figure class="visual"><a href={media + '03-mapa-mental.png'} target="_blank" rel="noopener noreferrer"><img src={media + '03-mapa-mental.png'} alt="Mapa mental original de Entre o Desejo e a Esperança — Edição Ilustrada" loading="lazy"/></a><figcaption>Mapa mental original da edição ilustrada · clique para ampliar</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="visual-section">
+    <div class="shell">
+      <p class="eyebrow">A EDIÇÃO ILUSTRADA</p>
+      <h2>Capa aberta</h2>
+      <p>Veja a composição original da capa completa.</p>
+      <figure class="visual"><a href={media + '02-capa-aberta.png'} target="_blank" rel="noopener noreferrer"><img src={media + '02-capa-aberta.png'} alt="Capa aberta original de Entre o Desejo e a Esperança — Edição Ilustrada" loading="lazy"/></a><figcaption>Capa aberta · clique para ampliar</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <figure class="author-note">
+        <img src={media + '04-foto-autor-romulo-schutz.webp'} alt="Foto de apresentação do autor Romulo Schutz" loading="lazy"/>
+        <figcaption>
+          <p class="eyebrow">SOBRE O AUTOR</p>
+          <h2>Romulo Schutz</h2>
+          <p>Escritor. Suas reflexões percorrem questões do cotidiano em diálogo com as Escrituras, a história, a teologia, a filosofia e a psicanálise. O projeto Bíblia + Chimarrão nasceu do desejo de abrir espaço para a Palavra no cotidiano.</p>
+          <blockquote>“Enquanto buscamos aquilo que desejamos, quem estamos nos tornando?”</blockquote>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</Base>
+<style>
+  img{display:block;max-width:100%;height:auto;border-radius:14px}
+  figure{margin:1.5rem 0 2.5rem}
+  .status-note{display:inline-block;margin-top:1rem;padding:.65rem 1rem;border:1px solid rgba(180,143,76,.55);border-radius:999px;color:var(--muted);font-size:.9rem}
+  .visual-section{padding:3rem 0}
+  .visual img{width:100%;border:1px solid rgba(180,143,76,.5)}
+  .visual a{display:block;cursor:zoom-in}
+  .author-note{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.5rem;align-items:center}
+  .author-note>img{width:100%;max-height:480px;object-fit:cover}
+  blockquote{margin:1.25rem 0 0;font:italic 1.35rem/1.45 Georgia,serif}
+</style>
