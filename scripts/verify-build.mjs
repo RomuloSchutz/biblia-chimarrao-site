@@ -21,7 +21,8 @@ for(const route of routes){
     resources++
   }
 }
-assert.equal(routes.length,25,'Unexpected public route count; review catalog changes explicitly')
+// 26 rotas: inclui a página editorial da edição ilustrada Entre o Desejo e a Esperança.
+assert.equal(routes.length,26,'Unexpected public route count; review catalog changes explicitly')
 const stamp=fs.readFileSync('dist/carimbo-site.webp')
 assert.equal(stamp.toString('ascii',0,4),'RIFF','Stamp must remain a WebP image')
 assert.equal(stamp.toString('ascii',8,12),'WEBP')
