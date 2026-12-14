@@ -14,11 +14,24 @@ import Base from '../../layouts/Base.astro';
       <article class="card"><div class="admin-icon" aria-hidden="true">↗</div><h3>Aplicativo</h3><p>Abra o painel administrativo do aplicativo usando a mesma conta.</p><div class="actions"><a class="btn primary" href="https://biblia-chimarrao-pwa.rommar2179.workers.dev/" target="_blank" rel="noopener noreferrer">Abrir aplicativo</a></div></article>
     </div>
     <section id="catalog-editor" class="card catalog-editor"><div class="eyebrow">Catálogo comercial</div><h2>Preços e lançamentos</h2><p>Produtos em <strong>Em breve</strong> permanecem fora da venda. Quando chegar o lançamento, informe um preço maior que zero e clique em <strong>Liberar venda</strong>.</p><div id="catalog-editor-list" class="catalog-editor-list"><p>Carregando produtos…</p></div><p id="catalog-message" class="form-message" role="status" aria-live="polite"></p></section>
+    <section class="card site-promotion-editor" id="site-promotion-editor">
+      <div class="eyebrow">Promoção exclusiva do site</div><h2>Campanha de fim de ano</h2>
+      <p>O desconto é aplicado automaticamente aos e-books e ao devocional comprados no site. O aplicativo PWA mantém seus preços normais.</p>
+      <div class="site-promo-fields">
+        <label>Desconto (%)<input id="site-promo-percent" type="number" min="1" max="90" step="1" value="50"/></label>
+        <label>Início da promoção<input id="site-promo-start" type="datetime-local" step="1" required/></label>
+        <label>Encerramento da promoção<input id="site-promo-end" type="datetime-local" step="1" required/></label>
+        <label class="site-promo-toggle"><input id="site-promo-active" type="checkbox"/> Promoção ativa</label>
+      </div>
+      <div class="actions"><button id="save-site-promotion" class="btn primary" type="button">Salvar promoção</button></div>
+      <p id="site-promo-message" class="form-message" role="status" aria-live="polite"></p>
+    </section>
     <div class="card admin-note"><div class="eyebrow">Administração protegida</div><h3>Uma conta para administrar site e aplicativo</h3><p>As alterações comerciais desta área usam a mesma autorização administrativa já vinculada à sua conta. Leitores comuns não podem executar as funções de edição.</p></div>
   </div>
 </div></section>
 <style>
 .admin-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:28px}.admin-grid{align-items:stretch}.admin-grid .card{display:flex;flex-direction:column}.admin-grid .actions{margin-top:auto;padding-top:18px}.admin-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px;background:rgba(216,176,83,.14);border:1px solid rgba(216,176,83,.4);font-weight:800;color:#e4c16f}.admin-summary{margin:12px 0 6px;font-weight:700}.catalog-editor{margin-top:28px}.catalog-editor-list{display:grid;gap:12px;margin-top:20px}.catalog-product{display:grid;grid-template-columns:minmax(0,1fr) 150px auto auto;gap:14px;align-items:end;padding:16px;border:1px solid rgba(216,176,83,.28);border-radius:16px;background:rgba(255,255,255,.025)}.catalog-product h3{margin:0 0 4px}.catalog-product small{opacity:.72}.catalog-status{display:inline-block;margin-top:7px;padding:4px 9px;border-radius:999px;border:1px solid rgba(216,176,83,.35);font-size:.78rem;font-weight:800}.catalog-status.active{background:rgba(65,145,90,.16)}.catalog-price-field{display:grid;gap:6px;font-weight:700}.catalog-price-field input{width:100%;min-height:46px;padding:10px 12px;border-radius:10px}.catalog-product .btn{min-height:46px}.admin-note{margin-top:28px}@media(max-width:900px){.catalog-product{grid-template-columns:1fr 150px auto}}@media(max-width:720px){.admin-heading{display:block}.admin-heading>.btn{margin-top:14px}.admin-grid{grid-template-columns:1fr!important}.catalog-product{grid-template-columns:1fr}.catalog-product .btn{width:100%}}
+.site-promotion-editor{margin-top:24px}.site-promotion-editor>p{max-width:850px}.site-promo-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}.site-promo-fields label{display:grid;gap:7px;font-weight:700}.site-promo-fields input:not([type=checkbox]){width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit}.site-promo-fields .site-promo-toggle{display:flex;align-items:center;gap:10px;grid-column:1/-1}.site-promo-toggle input{width:20px;height:20px}@media(max-width:760px){.site-promo-fields{grid-template-columns:1fr}}
 </style>
 <script>
  import { supabase } from '../../lib/supabase-browser.js';
@@ -37,8 +50,8 @@ import Base from '../../layouts/Base.astro';
    }
  }
  async function loadDashboard(){
-   const [catalogResult,libraryResult]=await Promise.all([supabase.rpc('get_commercial_catalog'),supabase.rpc('my_book_library')]);
-   catalog=catalogResult.data||[];updateSummary();renderCatalog();
+   const [catalogResult,libraryResult,promotionResult]=await Promise.all([supabase.rpc('get_commercial_catalog'),supabase.rpc('my_book_library'),supabase.rpc('get_site_promotion')]);
+   catalog=catalogResult.data||[];updateSummary();renderCatalog();renderSitePromotion(promotionResult.data);
    const library=(libraryResult.data||[]).filter(x=>x.has_access===true);const ready=library.filter(x=>x.is_ready===true).length;document.querySelector('#library-summary').textContent=`${library.length} obra(s) com acesso · ${ready} pronta(s) para leitura.`;
  }
  function updateSummary(){const active=catalog.filter(p=>p.is_active);const future=catalog.filter(p=>!p.is_active);document.querySelector('#catalog-summary').textContent=`${active.length} produto(s) à venda · ${future.length} em breve.`;}
@@ -61,6 +74,10 @@ import Base from '../../layouts/Base.astro';
    const updated=Array.isArray(data)?data[0]:data;if(updated)catalog=catalog.map(p=>p.code===code?{...p,...updated}:p);
    catalogMessage.textContent=`“${product?.title||code}” atualizado com sucesso.`;updateSummary();renderCatalog();
  }
+ function toLocalDateTimeInput(value){const d=new Date(value);const pad=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;}
+ function renderSitePromotion(data){const p=Array.isArray(data)?data[0]:data;if(!p)return;document.querySelector('#site-promo-percent').value=String(p.discount_percent??50);document.querySelector('#site-promo-start').value=toLocalDateTimeInput(p.starts_at);document.querySelector('#site-promo-end').value=toLocalDateTimeInput(p.ends_at);document.querySelector('#site-promo-active').checked=p.is_active===true;document.querySelector('#site-promo-message').textContent=p.is_current?'Promoção ativa no site. O aplicativo permanece sem desconto.':(p.is_active?'Promoção programada ou fora do período.':'Promoção desativada.');}
+ document.querySelector('#save-site-promotion')?.addEventListener('click',saveSitePromotion);
+ async function saveSitePromotion(){const button=document.querySelector('#save-site-promotion');const message=document.querySelector('#site-promo-message');const percent=Number(document.querySelector('#site-promo-percent').value);const startValue=document.querySelector('#site-promo-start').value;const endValue=document.querySelector('#site-promo-end').value;const active=document.querySelector('#site-promo-active').checked;const start=new Date(startValue);const end=new Date(endValue);if(!Number.isInteger(percent)||percent<1||percent>90||!startValue||!endValue||!Number.isFinite(start.getTime())||!Number.isFinite(end.getTime())||end<=start){message.textContent='Confira o percentual e o período da promoção.';return;}button.disabled=true;message.textContent='Salvando promoção do site…';const {data,error}=await supabase.rpc('admin_set_site_promotion',{new_discount_percent:percent,new_starts_at:start.toISOString(),new_ends_at:end.toISOString(),new_is_active:active});if(error){message.textContent='Não foi possível salvar: '+error.message;button.disabled=false;return;}renderSitePromotion(data);message.textContent='Promoção do site atualizada. O PWA não foi alterado.';button.disabled=false;}
  function escapeHtml(v=''){return String(v).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
 </script>
 </Base>
