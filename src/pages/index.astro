@@ -15,6 +15,13 @@ const appUrl = 'https://biblia-chimarrao-pwa.rommar2179.workers.dev/';
     </div>
   </section>
 
+  <section id="home-site-promotion" class="home-site-promotion" hidden>
+    <div class="shell home-site-promotion-inner">
+      <div><div class="eyebrow">Promoção de fim de ano</div><h2><span id="home-promo-percent">50%</span> de desconto nos livros digitais</h2><p id="home-promo-copy">Uma boa companhia para suas férias: leitura, reflexão e fé onde você estiver.</p><small id="home-promo-end"></small></div>
+      <a class="btn primary" href="/loja/">Aproveitar promoção</a>
+    </div>
+  </section>
+
   <section class="journey-intro"><div class="shell split"><div><div class="eyebrow">Uma caminhada</div><h2>A vida não acontece em um único capítulo.</h2></div><div><p class="lead">Os livros, o devocional e o aplicativo fazem parte de uma mesma proposta: acompanhar pessoas em uma trajetória de compreensão, amadurecimento, fé, escolhas, serviço e propósito.</p><p>Há momentos de recomeçar, esperar, enfrentar sistemas, revisar crenças, aprender gratidão, servir, cair, levantar e continuar. O Bíblia + Chimarrão nasce para caminhar nesse território da vida real — sem pressa e sem respostas rasas.</p></div></div></section>
 
   <section><div class="shell"><div class="eyebrow">Essência</div><h2>Uma pausa que devolve atenção ao que importa.</h2><div class="grid-3"><article class="card"><h3>Palavra</h3><p>A Bíblia ocupa o centro. O conteúdo conduz à leitura, compreensão e aplicação da Palavra de Deus na vida cotidiana.</p></article><article class="card"><h3>Pausa e reflexão</h3><p>O chimarrão representa um momento cotidiano de pausa, conversa e presença: um convite para desacelerar e voltar a perceber o que realmente importa.</p></article><article class="card"><h3>Encontro</h3><p>O projeto propõe constância: tempo para pensar, orar, anotar, aprender, ouvir e caminhar com propósito.</p></article></div></div></section>
@@ -30,4 +37,24 @@ const appUrl = 'https://biblia-chimarrao-pwa.rommar2179.workers.dev/';
   <style>
     .seo-home-title{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
   </style>
+<style>
+.home-site-promotion{padding:28px 0;background:linear-gradient(115deg,#0d3328,#1b4b39);border-top:1px solid rgba(220,184,112,.45);border-bottom:1px solid rgba(220,184,112,.45);color:#fff1d3}
+.home-site-promotion-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.home-site-promotion h2{margin:5px 0 8px;font-size:clamp(1.7rem,4vw,2.7rem);color:#f5d28a}
+.home-site-promotion p{margin:0 0 5px;color:rgba(255,248,236,.88)}
+.home-site-promotion small{color:rgba(255,248,236,.72)}
+@media(max-width:700px){.home-site-promotion-inner{align-items:flex-start;flex-direction:column}.home-site-promotion .btn{width:100%}}
+</style>
+<script>
+ import { supabase } from '../lib/supabase-browser.js';
+ const section=document.querySelector('#home-site-promotion');
+ const {data}=await supabase.rpc('get_site_promotion');
+ const promotion=Array.isArray(data)?data[0]:data;
+ if(section&&promotion?.is_active&&promotion?.is_current){
+   document.querySelector('#home-promo-percent').textContent=`${Number(promotion.discount_percent)}%`;
+   const end=new Intl.DateTimeFormat('pt-BR',{day:'numeric',month:'long',year:'numeric'}).format(new Date(promotion.ends_at));
+   document.querySelector('#home-promo-end').textContent=`Promoção válida até ${end}. Desconto automático, sem cupom.`;
+   section.hidden=false;
+ }
+</script>
 </Base>
