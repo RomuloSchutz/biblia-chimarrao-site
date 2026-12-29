@@ -11,7 +11,7 @@ import Base from '../../layouts/Base.astro';
         <p>Entre brincadeiras, desenhos e ideias que ganham vida, Maria Antônia criou sua primeira aventura literária. Este espaço celebra sua autoria e acompanha, com carinho, as histórias que ainda virão.</p>
         <a class="maria-button" href="#primeiro-livro">Conheça sua primeira obra</a>
       </div>
-      <div class="maria-portrait-frame"><img src="/images/maria-antonia.webp" alt="Maria Antônia, autora de O Livro que Tomou Banho" loading="eager" /></div>
+      <div class="maria-portrait-frame"><img src="/images/maria-retrato.webp" alt="Maria Antônia, autora de O Livro que Tomou Banho" loading="eager" /></div>
     </section>
 
     <section class="maria-about">
@@ -22,12 +22,7 @@ import Base from '../../layouts/Base.astro';
     </section>
 
     <section class="maria-book" id="primeiro-livro">
-      <div class="maria-book-art" aria-label="Representação gráfica do livro O Livro que Tomou Banho">
-        <div class="book-bubbles">○　✧　○</div>
-        <div class="book-emoji">📘</div>
-        <strong>O Livro que<br/>Tomou Banho</strong>
-        <small>Uma aventura de Luna, Cora e Pingo</small>
-      </div>
+      <div class="maria-book-art"><img src="/images/maria-capa.webp" alt="Capa original de O Livro que Tomou Banho, escrito por Maria Antônia Losi Schutz" loading="lazy" /></div>
       <div class="maria-book-copy">
         <div class="maria-section-label">Obra de estreia</div>
         <h2>O Livro que Tomou Banho</h2>
@@ -56,12 +51,12 @@ import Base from '../../layouts/Base.astro';
     .maria-hero-copy>p:not(.maria-kicker):not(.maria-subtitle){max-width:540px;line-height:1.8;color:#62566a}
     .maria-button{display:inline-block;margin-top:18px;padding:13px 20px;border-radius:999px;background:#76528c;color:white;text-decoration:none;font-weight:700}
     .maria-portrait-frame{min-height:420px;border:10px solid white;border-radius:32px;background:radial-gradient(circle at 25% 20%,#f6d5df 0 8%,transparent 9%),radial-gradient(circle at 80% 28%,#f6d5df 0 6%,transparent 7%),linear-gradient(145deg,#f7e6d7,#e9d8ed 55%,#f6d7dc);box-shadow:0 18px 50px #65436a1c;display:grid;place-items:center;position:relative;overflow:hidden}
-    .maria-portrait-frame img{width:100%;height:100%;min-height:420px;object-fit:cover;display:block;border-radius:22px}.maria-portrait-frame:before,.maria-portrait-frame:after{content:"✿";position:absolute;color:#bd8ba9;font-size:4rem;opacity:.6}.maria-portrait-frame:before{top:22px;left:28px}.maria-portrait-frame:after{right:30px;bottom:20px}
+    .maria-portrait-frame img{width:100%;height:100%;min-height:420px;object-fit:cover;display:block;border-radius:22px}.maria-portrait-frame:before,.maria-portrait-frame:after{display:none}
     .maria-portrait-note{font-family:Georgia,serif;text-align:center;font-size:1.5rem;color:#76528c;line-height:1.5}.maria-portrait-note small{font-family:system-ui,sans-serif;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
     .maria-about{text-align:center;padding:86px 12px 74px;max-width:790px!important}.maria-about h2,.maria-future h2,.maria-book-copy h2{font-family:Georgia,serif;font-size:clamp(2rem,4vw,3rem);line-height:1.15;color:#513b65;margin:14px 0 20px}.maria-about p,.maria-future p,.maria-book-copy p{line-height:1.85;color:#62566a}
     .maria-book{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,64px);align-items:center;background:#fffdf9;border:1px solid #f0e4e7;border-radius:28px;padding:clamp(22px,4vw,48px);box-shadow:0 14px 40px #65436a0d}
-    .maria-book-art{min-height:360px;border-radius:18px;background:linear-gradient(155deg,#3972a6,#244c85 60%,#193c6e);color:#fff8d9;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;box-shadow:12px 14px 0 #e9d9bf;transform:rotate(-2deg);border:5px solid #f8e9b8}
-    .maria-book-art strong{font-family:Georgia,serif;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.2;text-shadow:1px 2px #1d3154}.maria-book-art small{margin-top:18px;font-size:.78rem}.book-bubbles{font-size:2rem;color:#c9eaff;margin-bottom:20px}.book-emoji{font-size:4rem;margin-bottom:14px}
+    .maria-book-art{min-height:360px;border-radius:18px;background:#f8f0e5;display:flex;align-items:center;justify-content:center;padding:12px;box-shadow:12px 14px 0 #e9d9bf;transform:rotate(-2deg);overflow:hidden}.maria-book-art img{display:block;width:100%;height:100%;max-height:520px;object-fit:contain;border-radius:10px}
+    .maria-book-art strong{font-family:Georgia,serif;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.2;text-shadow:1px 2px #1d3154}.maria-book-art small{margin-top:18px;font-size:.78rem}
     .maria-book-subtitle{font-weight:700;color:#a35f7a!important}.maria-themes{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0}.maria-themes span{border-radius:999px;background:#f7eaf0;color:#82516e;padding:8px 13px;font-size:.85rem;font-weight:700}.maria-credit{font-size:.86rem;border-left:3px solid #d9b7c7;padding-left:14px;margin-top:24px}
     .maria-future{text-align:center;padding:86px 12px 72px;max-width:760px!important}.maria-coming{display:inline-block;margin-top:18px;padding:17px 22px;border:1px dashed #c7a9c2;border-radius:16px;color:#76528c;background:#fffdf9;font-weight:700}.maria-footer{text-align:center;border-top:1px solid #eadfe5;padding:25px 12px;color:#86768b;font-size:.85rem}
     @media(max-width:720px){.maria-hero,.maria-book{grid-template-columns:1fr}.maria-hero{min-height:0}.maria-portrait-frame{min-height:320px;order:-1}.maria-about{padding:64px 10px 52px}.maria-book-art{min-height:300px;max-width:360px;width:90%;margin:auto}.maria-future{padding:60px 10px}}
