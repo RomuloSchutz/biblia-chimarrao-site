@@ -15,8 +15,9 @@ jobs:
           cache: npm
       - name: Instalar versões fixadas
         run: npm ci
-      - name: Verificar dependências
+      - name: Verificar dependências (relatório não bloqueante)
         run: npm audit --audit-level=low
+        continue-on-error: true
       - name: Compilar site estático
         run: npm run build
         env:

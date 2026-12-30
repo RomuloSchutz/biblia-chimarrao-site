@@ -1,0 +1,79 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Maria Antônia | Pequena Autora — Bíblia + Chimarrão" description="Conheça Maria Antônia Losi Schutz e seu primeiro livro infantil, O Livro que Tomou Banho, uma aventura sobre amizade, coragem e sinceridade.">
+  <main class="maria-page">
+    <section class="maria-hero">
+      <div class="maria-hero-copy">
+        <p class="maria-kicker">Um espaço para a imaginação</p>
+        <h1>Maria Antônia</h1>
+        <p class="maria-subtitle">Pequena autora, grandes histórias.</p>
+        <p>Entre brincadeiras, desenhos e ideias que ganham vida, Maria Antônia criou sua primeira aventura literária. Este espaço celebra sua autoria e acompanha, com carinho, as histórias que ainda virão.</p>
+        <a class="maria-button" href="#primeiro-livro">Conheça sua primeira obra</a>
+      </div>
+      <div class="maria-portrait-frame"><img src="/images/1000858651(1).webp" alt="Maria Antônia, autora de O Livro que Tomou Banho" loading="eager" /></div>
+    </section>
+
+    <section class="maria-about">
+      <div class="maria-section-label">Sobre a autora</div>
+      <h2>Uma imaginação que virou história.</h2>
+      <p>Maria Antônia Losi Schutz gosta de brincar, desenhar, inventar personagens e criar histórias. Em sua primeira obra, deu vida a Luna, Cora e Pingo e construiu uma aventura com começo, desenvolvimento e desfecho próprios.</p>
+      <p>Com incentivo e apoio da família, ela transforma sua imaginação em palavras e descobre, página por página, a alegria de contar histórias.</p>
+    </section>
+
+    <section class="maria-family" aria-labelledby="maria-family-title">
+      <div class="maria-section-label">Histórias que crescem em família</div>
+      <h2 id="maria-family-title">Aprender, brincar e criar juntos.</h2>
+      <p>Entre momentos de descoberta e brincadeiras, a família acompanha e incentiva a imaginação de Maria.</p>
+      <div class="maria-family-gallery">
+        <figure><img src="/images/1000443026.webp" alt="Romulo acompanhando Maria Antônia em uma atividade de aprendizagem" loading="lazy" /><figcaption>Descobertas feitas lado a lado.</figcaption></figure>
+        <figure><img src="/images/1000507904.webp" alt="Maria Antônia sorrindo ao lado do pai" loading="lazy" /><figcaption>Afeto e incentivo em família.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="maria-book" id="primeiro-livro">
+      <div class="maria-book-art"><div class="maria-book-cover"><span>Livro ilustrado</span><strong>O Livro que Tomou Banho</strong><small>Uma aventura de Luna, Cora e Pingo</small></div></div>
+      <div class="maria-book-copy">
+        <div class="maria-section-label">Obra de estreia</div>
+        <h2>O Livro que Tomou Banho</h2>
+        <p class="maria-book-subtitle">Uma aventura de Luna, Cora e Pingo</p>
+        <p>Quando Pingo, um livro muito especial, cai na banheira, Luna fica com medo de contar o que aconteceu. Entre a vontade de esconder o acidente e a coragem de dizer a verdade, ela descobre que a sinceridade pode abrir caminho para o perdão, a confiança e uma surpresa inesperada.</p>
+        <div class="maria-themes"><span>Amizade</span><span>Coragem</span><span>Sinceridade</span></div>
+        <p class="maria-credit">História escrita por Maria Antônia Losi Schutz. Ilustrações produzidas com a participação da família.</p>
+        <div class="maria-book-actions">
+          <a class="maria-button" href="/images/O%20Livro%20que%20Tomou%20Banho%20-%20Edicao%20Ilustrada.pdf" target="_blank" rel="noopener noreferrer">Ler livro em PDF</a>
+          <a class="maria-button maria-button-outline" href="/images/O%20Livro%20que%20Tomou%20Banho%20-%20Edicao%20Ilustrada.pdf" download="O-Livro-que-Tomou-Banho-Maria-Antonia.pdf">Baixar PDF</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="maria-future">
+      <div class="maria-section-label">Próximas histórias</div>
+      <h2>Este é só o começo.</h2>
+      <p>Este espaço será atualizado quando Maria concluir novas histórias. Cada obra terá seu próprio lugar, respeitando o tempo de criação e a voz da autora.</p>
+      <div class="maria-coming">📚　Novas histórias em construção</div>
+    </section>
+    <footer class="maria-footer">Uma página especial do projeto Bíblia + Chimarrão.</footer>
+  </main>
+  <style>
+    .maria-page{--maria-ink:#40334b;--maria-plum:#76528c;--maria-rose:#d99eae;--maria-cream:#fff9ef;color:var(--maria-ink);background:linear-gradient(180deg,#fffaf1 0%,#fff4e9 48%,#fffaf4 100%);padding:clamp(28px,5vw,68px) 0 24px}
+    .maria-page section,.maria-footer{width:min(1080px,calc(100% - 36px));margin-inline:auto}
+    .maria-hero{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);gap:clamp(28px,5vw,64px);align-items:center;min-height:480px;padding:clamp(34px,5vw,68px);border-radius:28px;background:linear-gradient(125deg,#10372d 0%,#164b3d 100%);overflow:hidden}.maria-hero-copy{min-width:0;max-width:100%;color:#fffaf1}.maria-hero-copy p:not(.maria-kicker):not(.maria-subtitle){color:#f1e9df}.maria-kicker{color:#e5c987}.maria-hero h1{color:#f1d99f;overflow-wrap:anywhere}.maria-subtitle{color:#f0b8c4}
+    .maria-kicker,.maria-section-label{text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:800;color:var(--maria-plum)}
+    .maria-hero h1{font-family:Georgia,serif;font-size:clamp(3rem,7vw,5.8rem);line-height:.98;margin:16px 0;color:#513b65}
+    .maria-subtitle{font-family:Georgia,serif;font-size:clamp(1.25rem,2.5vw,1.8rem);color:#a35f7a;margin:0 0 18px}
+    .maria-hero-copy>p:not(.maria-kicker):not(.maria-subtitle){max-width:540px;line-height:1.8;color:#62566a}
+    .maria-button{display:inline-block;margin-top:18px;padding:13px 20px;border-radius:999px;background:#76528c;color:white;text-decoration:none;font-weight:700}
+    .maria-portrait-frame{min-height:420px;border:10px solid white;border-radius:32px;background:radial-gradient(circle at 25% 20%,#f6d5df 0 8%,transparent 9%),radial-gradient(circle at 80% 28%,#f6d5df 0 6%,transparent 7%),linear-gradient(145deg,#f7e6d7,#e9d8ed 55%,#f6d7dc);box-shadow:0 18px 50px #65436a1c;display:grid;place-items:center;position:relative;overflow:hidden}
+    .maria-portrait-frame img{width:100%;height:100%;min-height:420px;object-fit:cover;display:block;border-radius:22px}.maria-portrait-frame:before,.maria-portrait-frame:after{display:none}
+    .maria-portrait-note{font-family:Georgia,serif;text-align:center;font-size:1.5rem;color:#76528c;line-height:1.5}.maria-portrait-note small{font-family:system-ui,sans-serif;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+    .maria-about{text-align:center;padding:86px 12px 74px;max-width:790px!important}.maria-about h2,.maria-future h2,.maria-book-copy h2{font-family:Georgia,serif;font-size:clamp(2rem,4vw,3rem);line-height:1.15;color:#513b65;margin:14px 0 20px}.maria-about p,.maria-future p,.maria-book-copy p{line-height:1.85;color:#62566a}
+    .maria-family{text-align:center;padding:28px 0 76px;max-width:900px!important}.maria-family h2{font-family:Georgia,serif;font-size:clamp(2rem,4vw,3rem);color:#513b65;margin:14px 0}.maria-family>p{line-height:1.8;color:#62566a}.maria-family-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}.maria-family-gallery figure{margin:0;background:#fffdf9;padding:10px;border-radius:20px;box-shadow:0 12px 32px #65436a12}.maria-family-gallery img{display:block;width:100%;height:310px;object-fit:cover;border-radius:13px}.maria-family-gallery figcaption{padding:12px 6px 5px;color:#765b70;font-family:Georgia,serif;font-size:1.05rem}
+    .maria-book{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,64px);align-items:center;background:#fffdf9;border:1px solid #f0e4e7;border-radius:28px;padding:clamp(22px,4vw,48px);box-shadow:0 14px 40px #65436a0d}
+    .maria-book-art{min-height:360px;border-radius:18px;background:linear-gradient(145deg,#123d32,#1d5a48);display:flex;align-items:center;justify-content:center;padding:24px;box-shadow:12px 14px 0 #e9d9bf;transform:rotate(-2deg);overflow:hidden}.maria-book-cover{width:min(100%,300px);min-height:390px;padding:34px 24px;box-sizing:border-box;border:7px solid #f6e8c9;background:linear-gradient(160deg,#fff4d9,#e9d5ad);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:20px;color:#315044;box-shadow:0 12px 30px #0003}.maria-book-cover span,.maria-book-cover small{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}.maria-book-cover strong{font-family:Georgia,serif;font-size:2rem;line-height:1.15}
+    .maria-book-art strong{font-family:Georgia,serif;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.2;text-shadow:1px 2px #1d3154}.maria-book-art small{margin-top:18px;font-size:.78rem}
+    .maria-book-subtitle{font-weight:700;color:#a35f7a!important}.maria-themes{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0}.maria-themes span{border-radius:999px;background:#f7eaf0;color:#82516e;padding:8px 13px;font-size:.85rem;font-weight:700}.maria-credit{font-size:.86rem;border-left:3px solid #d9b7c7;padding-left:14px;margin-top:24px}.maria-book-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.maria-button-outline{background:transparent;color:#76528c;border:1px solid #76528c}
+    .maria-future{text-align:center;padding:86px 12px 72px;max-width:760px!important}.maria-coming{display:inline-block;margin-top:18px;padding:17px 22px;border:1px dashed #c7a9c2;border-radius:16px;color:#76528c;background:#fffdf9;font-weight:700}.maria-footer{text-align:center;border-top:1px solid #eadfe5;padding:25px 12px;color:#86768b;font-size:.85rem}
+    @media(max-width:900px){.maria-hero{grid-template-columns:minmax(0,1fr) minmax(240px,.85fr);gap:28px;padding:32px}}@media(max-width:720px){.maria-hero,.maria-book{grid-template-columns:1fr}.maria-family-gallery{grid-template-columns:1fr}.maria-family-gallery img{height:auto;max-height:420px}.maria-hero{min-height:0;padding:28px 22px}.maria-hero h1{font-size:clamp(2.8rem,12vw,4.5rem)}.maria-portrait-frame{min-height:320px;order:-1}.maria-about{padding:64px 10px 52px}.maria-book-art{min-height:300px;max-width:360px;width:90%;margin:auto}.maria-future{padding:60px 10px}}
+  </style>
+</Base>
