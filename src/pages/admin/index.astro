@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import SiteAnalyticsAdmin from '../../components/SiteAnalyticsAdmin.astro';
 ---
 <Base title="Administração | Bíblia + Chimarrão" description="Painel administrativo protegido do Bíblia + Chimarrão.">
 <section class="hero compact-hero"><div class="shell"><div class="eyebrow">Administração</div><h1>Painel do administrador</h1><p class="lead">Área reservada para a administração do Bíblia + Chimarrão.</p></div></section>
@@ -26,6 +27,7 @@ import Base from '../../layouts/Base.astro';
       <div class="actions"><button id="save-site-promotion" class="btn primary" type="button">Salvar promoção</button></div>
       <p id="site-promo-message" class="form-message" role="status" aria-live="polite"></p>
     </section>
+    <SiteAnalyticsAdmin />
     <div class="card admin-note"><div class="eyebrow">Administração protegida</div><h3>Uma conta para administrar site e aplicativo</h3><p>As alterações comerciais desta área usam a mesma autorização administrativa já vinculada à sua conta. Leitores comuns não podem executar as funções de edição.</p></div>
   </div>
 </div></section>
