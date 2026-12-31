@@ -1,0 +1,47 @@
+---
+---
+<section class="card site-analytics" id="site-analytics">
+  <div class="eyebrow">Desempenho do site</div>
+  <div class="analytics-heading"><div><h2>Estatísticas do Site</h2><p>Visitas, cadastros, interesse nos livros e compras realizadas exclusivamente pelo site.</p></div><div class="analytics-period"><label for="site-analytics-start">De</label><input id="site-analytics-start" type="date"/><label for="site-analytics-end">Até</label><input id="site-analytics-end" type="date"/><button id="site-analytics-refresh" class="btn primary" type="button">Atualizar</button></div></div>
+  <p id="site-analytics-message" class="form-message" role="status" aria-live="polite">Carregando estatísticas…</p>
+  <div class="analytics-kpis">
+    <article><span>Visitantes (sessões)</span><strong id="sa-visitors">—</strong><small>Visitantes únicos aproximados</small></article>
+    <article><span>Páginas visualizadas</span><strong id="sa-views">—</strong><small>Acessos às páginas públicas</small></article>
+    <article><span>Cadastros concluídos</span><strong id="sa-signups">—</strong><small>Contas criadas pelo site</small></article>
+    <article><span>Compras aprovadas</span><strong id="sa-sales">—</strong><small id="sa-revenue">Faturamento: —</small></article>
+  </div>
+  <div class="analytics-grid">
+    <article class="analytics-panel"><h3>Funil de interesse e compra</h3><div class="analytics-funnel"><div><span>Visualizações de livros</span><strong id="sa-book-views">—</strong></div><div><span>Inícios de checkout</span><strong id="sa-checkouts">—</strong></div><div><span>Checkouts criados</span><strong id="sa-created">—</strong></div><div><span>Compras aprovadas</span><strong id="sa-paid">—</strong></div></div><p class="analytics-hint">O funil mostra os eventos registrados a partir da instalação do rastreamento. Não representa visitas anteriores.</p></article>
+    <article class="analytics-panel"><h3>Situação dos pedidos do site</h3><div class="analytics-status"><div><span>Pendentes</span><strong id="sa-pending">—</strong></div><div><span>Falhados/cancelados</span><strong id="sa-failed">—</strong></div><div><span>Reembolsados</span><strong id="sa-refunded">—</strong></div></div></article>
+  </div>
+  <div class="analytics-grid analytics-lists"><article class="analytics-panel"><h3>Páginas mais acessadas</h3><div id="sa-top-pages" class="analytics-ranking"><p>Carregando…</p></div></article><article class="analytics-panel"><h3>Livros com mais interesse</h3><div id="sa-top-books" class="analytics-ranking"><p>Carregando…</p></div></article></div>
+  <p class="analytics-footnote">Privacidade: o relatório usa identificador temporário de sessão e eventos essenciais do site. Não registra conteúdo digitado, senhas ou dados de cartão. Cadastros e compras são atribuídos ao site quando há evento de origem correspondente; atividades do PWA ficam fora do relatório.</p>
+</section>
+<style>
+.site-analytics{margin-top:28px}.analytics-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}.analytics-heading h2{margin-bottom:6px}.analytics-heading p{margin:0;max-width:650px}.analytics-period{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.analytics-period label{font-size:.82rem;font-weight:700}.analytics-period input{min-height:42px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font:inherit}.analytics-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}.analytics-kpis article,.analytics-panel{padding:18px;border:1px solid rgba(216,176,83,.25);border-radius:16px;background:rgba(255,255,255,.025)}.analytics-kpis span,.analytics-kpis small{display:block}.analytics-kpis span{font-size:.86rem;opacity:.8}.analytics-kpis strong{display:block;font-size:clamp(1.6rem,3vw,2.2rem);margin:7px 0;color:var(--gold,#d8b053)}.analytics-kpis small{font-size:.76rem;opacity:.65}.analytics-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:14px}.analytics-panel h3{margin:0 0 16px}.analytics-funnel,.analytics-status{display:grid;gap:9px}.analytics-funnel>div,.analytics-status>div{display:flex;justify-content:space-between;gap:12px;padding:11px 12px;border-radius:10px;background:rgba(216,176,83,.08)}.analytics-funnel strong,.analytics-status strong{font-variant-numeric:tabular-nums}.analytics-hint,.analytics-footnote{font-size:.8rem;line-height:1.55;opacity:.7;margin:14px 0 0}.analytics-ranking{display:grid;gap:12px}.analytics-rank-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;font-size:.86rem}.analytics-rank-row strong{font-variant-numeric:tabular-nums}.analytics-rank-bar{grid-column:1/-1;height:7px;border-radius:99px;background:rgba(216,176,83,.13);overflow:hidden}.analytics-rank-bar span{display:block;height:100%;border-radius:inherit;background:#c59a43}.analytics-footnote{margin-top:18px}.analytics-period button{min-height:42px}@media(max-width:900px){.analytics-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-heading{display:block}.analytics-period{margin-top:16px}}@media(max-width:640px){.analytics-grid{grid-template-columns:1fr}.analytics-period{display:grid;grid-template-columns:auto 1fr}.analytics-period button{grid-column:1/-1;width:100%}.analytics-kpis article{padding:14px}}
+</style>
+<script>
+import { supabase } from '../../lib/supabase-browser.js';
+const startInput=document.querySelector('#site-analytics-start');
+const endInput=document.querySelector('#site-analytics-end');
+const message=document.querySelector('#site-analytics-message');
+const today=new Date();const localDate=d=>{const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
+const start=new Date(today);start.setDate(start.getDate()-29);startInput.value=localDate(start);endInput.value=localDate(today);
+const fmt=n=>new Intl.NumberFormat('pt-BR').format(Number(n)||0);
+const money=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format((Number(n)||0)/100);
+async function load(){
+ const button=document.querySelector('#site-analytics-refresh');button.disabled=true;message.textContent='Atualizando…';
+ const from=new Date(startInput.value+'T00:00:00-03:00');const to=new Date(endInput.value+'T00:00:00-03:00');to.setDate(to.getDate()+1);
+ if(!startInput.value||!endInput.value||!Number.isFinite(from.getTime())||!Number.isFinite(to.getTime())||to<=from){message.textContent='Informe um período válido.';button.disabled=false;return;}
+ const {data,error}=await supabase.rpc('get_site_analytics',{p_start:from.toISOString(),p_end:to.toISOString()});
+ if(error){message.textContent='Não foi possível carregar o relatório: '+error.message;button.disabled=false;return;}
+ const d=data||{};const put=(id,value)=>{const el=document.querySelector('#'+id);if(el)el.textContent=value};
+ put('sa-visitors',fmt(d.visitors));put('sa-views',fmt(d.page_views));put('sa-signups',fmt(d.registrations));put('sa-sales',fmt(d.sales_total));put('sa-revenue','Faturamento: '+money(d.revenue_cents));put('sa-book-views',fmt(d.book_views));put('sa-checkouts',fmt(d.checkout_starts));put('sa-created',fmt(d.checkout_created));put('sa-paid',fmt(d.sales_total));put('sa-pending',fmt(d.sales_pending));put('sa-failed',fmt(d.sales_failed));put('sa-refunded',fmt(d.sales_refunded));
+ const render=(id,items,key)=>{const target=document.querySelector('#'+id);if(!items?.length){target.innerHTML='<p>Ainda não há dados registrados neste período.</p>';return;}const max=Math.max(...items.map(x=>Number(x.views)||0),1);target.innerHTML=items.map(item=>{const name=String(item[key]||'—');const count=Number(item.views)||0;return '<div class="analytics-rank-row"><span>'+escapeHtml(name)+'</span><strong>'+fmt(count)+'</strong><div class="analytics-rank-bar"><span style="width:'+Math.max(2,count/max*100)+'%"></span></div></div>'}).join('')};
+ render('sa-top-pages',d.top_pages,'path');render('sa-top-books',d.top_books,'title');
+ message.textContent='Relatório atualizado. Período: '+startInput.value.split('-').reverse().join('/')+' a '+endInput.value.split('-').reverse().join('/')+'.';button.disabled=false;
+}
+function escapeHtml(v){return String(v).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+document.querySelector('#site-analytics-refresh').addEventListener('click',load);
+load();
+</script>
